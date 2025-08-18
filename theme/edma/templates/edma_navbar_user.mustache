@@ -1,0 +1,21 @@
+<ul class="edma-header-user-sec pull-right">
+    {{{ output.edit_switch }}}
+
+    {{{ output.navbar_plugin_output }}}
+    
+    {{#edma_is_siteadmin_or_manager}}
+        {{#primarymoremenu}}
+            <li class="user_setting edma-settings-nav">
+                <div class="dropdown">
+                    <a class="notification-icon" href="{{{ config.wwwroot }}}/admin/search.php"><i class='icon bx bx-cog'></i></a>
+                </div>
+            </li>
+        {{/primarymoremenu}}
+    {{/edma_is_siteadmin_or_manager}}
+
+    <li>
+        {{#usermenu}}
+            {{> core/user_menu }}
+        {{/usermenu}}
+    </li>
+</ul>

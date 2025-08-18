@@ -1,0 +1,12 @@
+@media print {
+  body.drawer-open-left.jsenabled,
+  body.drawer-open-right.jsenabled {
+    margin: 0;
+  }
+  .container {
+    width: auto;
+  }
+  .navbar {
+    display: none;
+  }
+}/*# sourceMappingURL=print.css.map */
