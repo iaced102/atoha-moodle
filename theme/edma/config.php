@@ -162,7 +162,12 @@ $THEME->layouts = [
         'file' => 'secure.php',
         'regions' => array('side-pre'),
         'defaultregion' => 'side-pre'
-    )
+    ),
+    'mod_quiz_attempt' => array(
+        'file' => 'quizattempt.php',
+        'regions' => array('fullwidth-top', 'fullwidth-bottom', 'above-content', 'below-content', 'side-pre'),
+        'defaultregion' => 'side-pre'
+    ),
 ];
 
 $THEME->enable_dock = false;

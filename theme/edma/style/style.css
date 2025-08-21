@@ -42,7 +42,8 @@ This files table contents are outlined below>>>>>
 /*
 Default Style
 ============================*/
-@import url("https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,400;1,600&display=swap");
+/* @import url("https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,400;1,600&display=swap"); */
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&display=swap');
 :root {
   --fontSize: 16px;
   --transition: all ease .5s;
@@ -52,7 +53,8 @@ Default Style
   --optionalColor: #646464;
   --whiteColor: #ffffff;
   --blackColor: #000000;
-  --fontFamily: "Josefin Sans", sans-serif;
+  /* --fontFamily: "Josefin Sans", sans-serif; */
+  --fontFamily: "Raleway", sans-serif;
   --BorderRadius: 5px;
   --HeadingColor: #0d0c0c;
   --BoxShadow: 0 0 20px 3px rgba(0, 0, 0, 0.05);
@@ -5290,3 +5292,13 @@ body.behat-site .form-group::before, body.behat-site.form-group::before, body.th
   top: 0;
   width: 22px;
 }/*# sourceMappingURL=style.css.map */
+
+.custom-quiz {
+  margin-top: 300px;
+}
+
+@media only screen and (max-width: 767px) {
+  .custom-quiz {
+    margin-top: -25px;
+  }
+}
