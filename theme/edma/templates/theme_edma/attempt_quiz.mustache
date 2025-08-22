@@ -32,7 +32,12 @@
     {{/output.if_home_pages}}
 
     <div class="row">
+    {{^ hasblocks}}
         <div class="col-lg-9">
+    {{/hasblocks}}
+    {{#hasblocks}}
+        <div class="col-lg-12">
+    {{/hasblocks}}
             <div class="">
                 <div id="edmas-settings-menu-container2" class="edmas-settings-menu-container">
                     {{{ output.full_header }}}
@@ -101,7 +106,7 @@
                                         </div>
                                     </div>
                                     {{#hasblocks}}
-                                        <div class="col-lg-4">
+                                        <div class="col-lg-4 custom-quiz-side">
                                             <div data-region="blocks-column edma-sidebar-region" class="d-print-none" aria-label="{{#str}}blocks{{/str}}">
                                                 {{{ sidepreblocks }}}
                                             </div>
@@ -116,6 +121,7 @@
                 {{{ blocks_fullwidth_bottom }}}
             </div>
         </div>
+    {{^ hasblocks}}
         <div class="col-lg-3 custom-quiz">
             <div class="edma-fullwidth-top" aria-label="{{#str}}blocks{{/str}}">
                 {{{ blocks_fullwidth_top }}}
@@ -133,6 +139,7 @@
 
             {{{ output.standard_top_of_body_html }}}
         </div>
+    {{/hasblocks}}
     </div>
     {{> theme_boost/footer }}
 </div>

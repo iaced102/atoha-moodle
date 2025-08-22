@@ -440,7 +440,7 @@ class renderer extends plugin_renderer_base {
             $headingtext = $heading->heading;
             $class = '';
         }
-        return $this->heading($headingtext, 3, 'mod_quiz-section-heading' . $class);
+        return $this->heading($headingtext, 3, 'h5 mb-3 mod_quiz-section-heading' . $class);
     }
 
     /**
