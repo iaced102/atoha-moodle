@@ -165,7 +165,8 @@ $THEME->layouts = [
     ),
     'mod_quiz_attempt' => array(
         'file' => 'quizattempt.php',
-        'regions' => array('fullwidth-top', 'fullwidth-bottom', 'above-content', 'below-content', 'side-pre'),
+        'regions' => array('side-pre','fullwidth-top'),
+        // 'regions' => array('fullwidth-top', 'fullwidth-bottom', 'above-content', 'below-content', 'side-pre'),
         'defaultregion' => 'side-pre'
     ),
 ];

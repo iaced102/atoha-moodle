@@ -5335,3 +5335,11 @@ body.behat-site .form-group::before, body.behat-site.form-group::before, body.th
 .add_block_button {
   z-index: 9999 !important;
 }
+
+.custom-quiz-secure aside#block-region-fullwidth-top {
+  padding-top: 0px !important;
+}
+
+.custom-quiz-content .que .content {
+  width: calc(100% - 140px) !important;
+}

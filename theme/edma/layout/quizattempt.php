@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * A two column layout for the boost theme.
+ * A secure layout for the boost theme.
  *
  * @package   theme_boost
  * @copyright 2016 Damyon Wiese
@@ -23,17 +23,26 @@
  */
 
 defined('MOODLE_INTERNAL') || die();
-echo $OUTPUT->doctype();
-include($CFG->dirroot . '/theme/edma/inc/edma_themehandler.php');
 
-require_once($CFG->libdir . '/behat/lib.php');
-
-array_push($extraclasses, "edma_context_frontend");
-$bodyclasses = implode(" ",$extraclasses);
-$bodyattributes = $OUTPUT->body_attributes($bodyclasses);
 $blockshtml = $OUTPUT->blocks('side-pre');
+$blocks_fullwidth_top = $OUTPUT->blocks('fullwidth-top');
 $hasblocks = strpos($blockshtml, 'data-block=') !== false;
+$bodyattributes = $OUTPUT->body_attributes();
 
-include($CFG->dirroot . '/theme/edma/inc/edma_themehandler_context.php');
+$templatecontext = [
+    'sitename' => format_string($SITE->shortname, true, ['context' => context_course::instance(SITEID), "escape" => false]),
+    'output' => $OUTPUT,
+    'bodyattributes' => $bodyattributes,
+    'sidepreblocks' => $blockshtml,
+    'blocks_fullwidth_top' => $blocks_fullwidth_top,
+    'hasblocks' => $hasblocks
+];
+
+if (empty($PAGE->layout_options['noactivityheader'])) {
+    $header = $PAGE->activityheader;
+    $renderer = $PAGE->get_renderer('core');
+    $templatecontext['headercontent'] = $header->export_for_template($renderer);
+}
 
 echo $OUTPUT->render_from_template('theme_edma/attempt_quiz', $templatecontext);
+
